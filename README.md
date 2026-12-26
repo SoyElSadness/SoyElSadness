@@ -5,6 +5,12 @@
 
   <br/>
 
+  <a href="https://soyelsadness.github.io/SoyElSadness/">
+    <img src="https://img.shields.io/badge/⚡_ABRIR_PERFIL_INTERACTIVO-PARTÍCULAS_EN_TODA_LA_PÁGINA-0b0a0d?style=for-the-badge&labelColor=9d4edd&logo=githubpages&logoColor=e8e2d5" alt="Abrir perfil interactivo" />
+  </a>
+
+  <br/><br/>
+
   <!-- 03 // CONTRACTS — PROYECTOS DESTACADOS -->
   <img src="./assets/section-contracts.svg" alt="03 Contracts — Proyectos Destacados" width="100%" />
 

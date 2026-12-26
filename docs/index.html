@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SadnessCode (@SoyElSadness) — Dorohedoro Shin &amp; Noi Profile</title>
+  <meta name="description" content="Perfil interactivo de GitHub de SadnessCode con temática Dorohedoro (Shin & Noi), estilo manga Q Hayashida y partículas de magia en toda la página." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSmoke {
+      0% { transform: translate(-22px, 14px) scale(0.95); opacity: 0.55; }
+      100% { transform: translate(26px, -18px) scale(1.12); opacity: 0.9; }
+    }
+    @keyframes pulseEmblem {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.045) rotate(1.5deg); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .smoke-drift { animation: floatSmoke 9.5s ease-in-out infinite alternate; }
+    .emblem-pulse { animation: pulseEmblem 4s ease-in-out infinite; transform-origin: center; }
+    .spin-slow { animation: spinSlow 26s linear infinite; transform-origin: center; }
+
+    /* Trama manga screentone + hatching */
+    body.manga-dark {
+      background-color: #0b0a0d;
+      background-image:
+        radial-gradient(rgba(232,226,213,0.08) 1px, transparent 1px),
+        repeating-linear-gradient(-28deg, rgba(232,226,213,0.025) 0 1px, transparent 1px 11px);
+      background-size: 9px 9px, auto;
+      color: #f5f0e6;
+    }
+    body.manga-light {
+      background-color: #f2ece0;
+      background-image:
+        radial-gradient(rgba(10,9,12,0.11) 1px, transparent 1px),
+        repeating-linear-gradient(-28deg, rgba(10,9,12,0.03) 0 1px, transparent 1px 11px);
+      background-size: 9px 9px, auto;
+      color: #0a090c;
+    }
+
+    .manga-panel {
+      border: 3px solid #e8e2d5;
+      box-shadow: 6px 6px 0 #9d4edd;
+      transform: skewX(-0.5deg);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .manga-panel-red {
+      border: 3px solid #e8e2d5;
+      box-shadow: 6px 6px 0 #e63946;
+      transform: skewX(0.4deg);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    body.manga-light .manga-panel,
+    body.manga-light .manga-panel-red {
+      border-color: #0a090c;
+    }
+    .manga-panel:hover, .manga-panel-red:hover {
+      transform: translate(-2px, -2px) skewX(0deg);
+      box-shadow: 9px 9px 0 #c77dff;
+    }
+    .manga-title-shadow {
+      text-shadow: 4px 4px 0 #e63946, -2px -2px 0 #060507;
+    }
+    .sfx-bg {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      -webkit-text-stroke: 1.5px rgba(199, 125, 255, 0.25);
+      color: transparent;
+      user-select: none;
+    }
+    body.manga-light .sfx-bg {
+      -webkit-text-stroke: 1.5px rgba(157, 78, 221, 0.28);
+    }
+    .paper-tag {
+      background: #e8e2d5;
+      color: #0a090c;
+      border: 2.5px solid #060507;
+      box-shadow: 3px 3px 0 #9d4edd;
+    }
+    .paper-tag-red {
+      background: #e8e2d5;
+      color: #0a090c;
+      border: 2.5px solid #060507;
+      box-shadow: 3px 3px 0 #e63946;
+    }
+  </style>
+</head>
+<body class="manga-dark antialiased min-h-screen relative overflow-x-hidden transition-colors duration-200">
+  <!-- Partículas de magia y humo en TODA la pantalla -->
+  <canvas id="fullPageSmoke" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Nubes ambientales fijas -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="smoke-drift absolute -bottom-24 -left-24 w-[460px] h-[460px] rounded-full blur-3xl" style="background: radial-gradient(circle, rgba(157,78,221,0.28), transparent 70%);"></div>
+    <div class="smoke-drift absolute top-1/3 -right-24 w-[500px] h-[500px] rounded-full blur-3xl" style="background: radial-gradient(circle, rgba(90,24,154,0.26), transparent 70%); animation-delay: -4s;"></div>
+    <div class="smoke-drift absolute -top-24 left-1/3 w-[420px] h-[420px] rounded-full blur-3xl" style="background: radial-gradient(circle, rgba(230,57,70,0.18), transparent 70%); animation-delay: -2s;"></div>
+  </div>
+
+  <!-- Onomatopeyas de fondo -->
+  <div class="sfx-bg pointer-events-none fixed top-20 right-6 text-7xl sm:text-8xl -rotate-12 z-0 opacity-60">モクモク</div>
+  <div class="sfx-bg pointer-events-none fixed top-[46%] left-3 text-6xl sm:text-7xl rotate-6 z-0 opacity-45">ゴゴゴ</div>
+  <div class="sfx-bg pointer-events-none fixed bottom-12 right-8 text-6xl sm:text-7xl -rotate-6 z-0 opacity-50">ザッ</div>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    <!-- Barra superior de controles -->
+    <header class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#0d0b10]/90 border-2 border-[#e8e2d5] text-[#f5f0e6]" style="box-shadow: 4px 4px 0 #060507;">
+      <div class="flex items-center gap-2 font-mono text-xs sm:text-sm font-black">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+        <span>SOYELSADNESS.GITHUB.IO</span>
+        <span class="text-purple-400">// SHIN &amp; NOI</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleDensityBtn" onclick="toggleSmoke()" class="px-3 py-1 text-xs font-mono font-black bg-[#1d132b] text-purple-200 border-2 border-[#e8e2d5] cursor-pointer hover:bg-purple-900">
+          HUMO: ALTO
+        </button>
+        <button id="toggleThemeBtn" onclick="toggleTheme()" class="px-3 py-1 text-xs font-mono font-black bg-[#e8e2d5] text-[#0a090c] border-2 border-[#060507] cursor-pointer hover:bg-purple-200">
+          MODO: TINTA OSCURA
+        </button>
+        <a href="https://github.com/SoyElSadness" target="_blank" rel="noopener" class="px-3 py-1 text-xs font-mono font-black bg-rose-600 text-white border-2 border-[#e8e2d5] hover:bg-rose-500">
+          GITHUB ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Viñeta 1: HERO BANNER -->
+    <section class="manga-panel relative overflow-hidden bg-[#0a090c] p-6 sm:p-10">
+      <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: repeating-linear-gradient(125deg, transparent 0 18px, rgba(232,226,213,0.18) 18px 19px);"></div>
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="space-y-3 text-center md:text-left">
+          <div class="paper-tag inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-black tracking-wider -skew-x-6">
+            <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+            CH.01 // SHIN &amp; NOI · MAGIC
+          </div>
+          <h1 class="manga-title-shadow text-5xl sm:text-6xl font-black tracking-wider text-[#f5f0e6]">
+            SADNESSCODE
+          </h1>
+          <div class="inline-block px-3 py-1 bg-[#140c1f] border-2 border-[#e8e2d5] font-mono text-base sm:text-lg text-purple-300 font-bold">
+            @SoyElSadness <span class="text-[#e8e2d5]">//</span> <span class="text-rose-400">MX</span>
+          </div>
+          <p class="font-mono text-sm sm:text-base font-bold text-[#f5f0e6] pt-1">
+            Hechicero de Código · <span class="text-purple-300">Full Stack &amp; AI Agents</span>
+          </p>
+          <p class="font-mono text-xs sm:text-sm text-purple-200/75">
+            C# / .NET · Python · JavaScript · Docker · Q Hayashida Manga Vibe
+          </p>
+        </div>
+
+        <!-- Emblema máscara de Shin + martillo de Noi entintado -->
+        <div class="shrink-0 emblem-pulse">
+          <svg width="184" height="184" viewBox="-120 -120 240 240" aria-label="Shin & Noi Manga Emblem">
+            <circle class="spin-slow" cx="0" cy="0" r="104" fill="#09070b" fill-opacity="0.72" stroke="#e8e2d5" stroke-width="2" stroke-dasharray="16 7" />
+            <circle cx="0" cy="0" r="88" fill="none" stroke="#9d4edd" stroke-width="2.5" stroke-dasharray="8 6" />
+            <g transform="rotate(-38)">
+              <rect x="-7" y="-86" width="14" height="172" rx="2" fill="#e8e2d5" stroke="#060507" stroke-width="3.5"/>
+              <rect x="-38" y="-92" width="76" height="32" rx="3" fill="#2a2135" stroke="#e8e2d5" stroke-width="3"/>
+              <line x1="-28" y1="-82" x2="-12" y2="-68" stroke="#e63946" stroke-width="2.5"/>
+              <line x1="12" y1="-82" x2="28" y2="-68" stroke="#c77dff" stroke-width="2.5"/>
+            </g>
+            <path d="M 0 68 C -8 60, -72 18, -72 -24 C -72 -54, -48 -72, -23 -72 C -8 -72, 0 -60, 0 -52 C 0 -60, 8 -72, 23 -72 C 48 -72, 72 -54, 72 -24 C 72 18, 8 60, 0 68 Z"
+                  fill="#140c1f" stroke="#e8e2d5" stroke-width="4.5"/>
+            <path d="M 0 63 C -6 56, -66 15, -66 -23 C -66 -50, -44 -66, -22 -66 C -8 -66, 0 -55, 0 -48 C 0 -55, 8 -66, 22 -66 C 44 -66, 66 -50, 66 -23 C 66 15, 6 56, 0 63 Z"
+                  fill="none" stroke="#e63946" stroke-width="3.2"/>
+            <polygon points="-44,-18 -14,-24 -12,-10 -42,-8" fill="#060507" stroke="#e8e2d5" stroke-width="1.8"/>
+            <polygon points="44,-18 14,-24 12,-10 42,-8" fill="#060507" stroke="#e8e2d5" stroke-width="1.8"/>
+            <circle cx="-27" cy="-16" r="3" fill="#c77dff"/>
+            <circle cx="27" cy="-16" r="3" fill="#ff4d6d"/>
+            <path d="M 0 -48 L 0 58" stroke="#e8e2d5" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <path d="M -10 -30 L 10 -30 M -10 -4 L 10 -4 M -10 20 L 10 20 M -7 40 L 7 40" stroke="#e63946" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges tipo sello manga -->
+    <section class="flex flex-wrap justify-center gap-3 text-xs font-mono font-black">
+      <span class="paper-tag px-3 py-1.5 -skew-x-6">LOCATION · MEXICO</span>
+      <span class="paper-tag px-3 py-1.5 -skew-x-6">STATUS · <span class="text-emerald-700">OPEN TO WORK</span></span>
+      <span class="paper-tag-red px-3 py-1.5 -skew-x-6">FOLLOWERS · 8</span>
+      <span class="paper-tag px-3 py-1.5 -skew-x-6">PUBLIC REPOS · 18</span>
+    </section>
+
+    <!-- Viñeta 2: DOSSIER -->
+    <section class="manga-panel-red overflow-hidden bg-[#0d0b10] text-[#f5f0e6]">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#e8e2d5] text-[#0a090c] border-b-[3px] border-[#060507] text-xs sm:text-sm font-mono font-black">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-5 bg-rose-600"></span>
+          01 // DOSSIER — HOLE-MAGIC_UNIT_01.LOG
+        </div>
+        <span class="px-2 py-0.5 bg-[#0a090c] text-[#e8e2d5]">OPEN TO WORK · MX</span>
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="font-mono text-xs text-rose-400 font-black">$ whoami</div>
+        <p class="text-base sm:text-lg font-bold leading-relaxed">
+          Desarrollador desde México en constante aprendizaje de nuevos frameworks, arquitectura limpia
+          (<span class="text-purple-300">Hexagonal / Microservices</span>) y agentes de <span class="text-rose-400">IA</span>.
+        </p>
+        <div class="pt-3 border-t border-dashed border-[#e8e2d5]/40 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-mono text-[#d8cce6]">
+          <span><b class="text-purple-300">▸ FOCUS:</b> C# / .NET · Python · AI Agents · Web UI</span>
+          <span><b class="text-rose-400">▸ SINCE:</b> 2018 · 18 Public Repos</span>
+          <span><b class="text-purple-300">▸ MAGIC:</b> Smoke/Code</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viñeta 3: ARSENAL / TECH STACK -->
+    <section class="manga-panel overflow-hidden bg-[#0d0b10] text-[#f5f0e6]">
+      <div class="flex items-center gap-2 px-4 py-2.5 bg-[#181221] border-b-[2px] border-[#e8e2d5] text-xs sm:text-sm font-mono font-black">
+        <span class="inline-block w-3 h-5 bg-purple-500"></span>
+        02 // ARSENAL — TECH STACK &amp; TOOLS
+      </div>
+      <div class="p-6 space-y-4 font-mono text-xs font-black">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-purple-300 mr-2">LANGS:</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5] text-purple-300">C#</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5]">Python</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5] text-rose-400">JavaScript</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5]">HTML5</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5] text-purple-300">CSS3</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5]">TypeScript</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5] text-rose-400">React</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-rose-400 mr-2">MAGIC:</span>
+          <span class="px-3 py-1 bg-[#2b1121] border-2 border-[#e8e2d5] text-rose-300">.NET / ASP.NET</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5] text-purple-300">Microservices</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5]">Hexagonal Arch</span>
+          <span class="px-3 py-1 bg-[#2b1121] border-2 border-[#e8e2d5] text-rose-400">AI Agents</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5] text-purple-300">TensorFlow</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-[#e8e2d5]">Keras</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[#e8e2d5] mr-2">TOOLS:</span>
+          <span class="px-3 py-1 bg-[#e8e2d5] text-[#0a090c] border-2 border-[#060507]">DOCKER</span>
+          <span class="px-3 py-1 bg-[#e8e2d5] text-[#0a090c] border-2 border-[#060507]">GIT</span>
+          <span class="px-3 py-1 bg-[#e8e2d5] text-[#0a090c] border-2 border-[#060507]">GITHUB ACTIONS</span>
+          <span class="px-3 py-1 bg-[#1f142e] border-2 border-purple-500 text-purple-300">DESIGN PATTERNS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viñeta 4: PROYECTOS -->
+    <section class="space-y-4">
+      <div class="inline-block paper-tag px-4 py-1.5 font-mono text-xs sm:text-sm font-black -skew-x-6">
+        03 // CONTRACTS — PROYECTOS DESTACADOS
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="https://github.com/SoyElSadness/DevAgentTeamConsole" target="_blank" rel="noopener" class="manga-panel block bg-[#0d0b10] p-5 text-[#f5f0e6] no-underline">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="paper-tag px-2 py-0.5 font-black">C# · AGENTS</span>
+            <span class="text-rose-400 font-bold">UNIT // 01</span>
+          </div>
+          <div class="font-black text-xl">DevAgentTeamConsole</div>
+          <p class="text-sm text-[#d0c6db] mt-1">Consola que orquesta un equipo completo de desarrollo usando Agent Framework.</p>
+          <div class="mt-3 pt-2 border-t border-dashed border-[#e8e2d5]/30 flex justify-between text-xs font-mono">
+            <span class="text-purple-300">◆ AI Agent Framework</span>
+            <span class="text-rose-400 font-bold">VIEW REPO →</span>
+          </div>
+        </a>
+        <a href="https://github.com/SoyElSadness/IAagentTest" target="_blank" rel="noopener" class="manga-panel-red block bg-[#0d0b10] p-5 text-[#f5f0e6] no-underline">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="paper-tag-red px-2 py-0.5 font-black">C# · CHATBOT</span>
+            <span class="text-purple-300 font-bold">UNIT // 02</span>
+          </div>
+          <div class="font-black text-xl">IAagentTest</div>
+          <p class="text-sm text-[#d0c6db] mt-1">Primer chatbot de IA construido sobre arquitectura moderna de agentes en .NET.</p>
+          <div class="mt-3 pt-2 border-t border-dashed border-[#e8e2d5]/30 flex justify-between text-xs font-mono">
+            <span class="text-rose-400">◆ AI Agent Chatbot</span>
+            <span class="text-purple-300 font-bold">VIEW REPO →</span>
+          </div>
+        </a>
+        <a href="https://github.com/SoyElSadness/UsersService" target="_blank" rel="noopener" class="manga-panel block bg-[#0d0b10] p-5 text-[#f5f0e6] no-underline">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="paper-tag px-2 py-0.5 font-black">C# · DOCKER</span>
+            <span class="text-rose-400 font-bold">UNIT // 03</span>
+          </div>
+          <div class="font-black text-xl">UsersService</div>
+          <p class="text-sm text-[#d0c6db] mt-1">Servicio de usuarios aplicando Arquitectura Hexagonal y patrones de diseño en .NET.</p>
+          <div class="mt-3 pt-2 border-t border-dashed border-[#e8e2d5]/30 flex justify-between text-xs font-mono">
+            <span class="text-purple-300">◆ Hexagonal Architecture</span>
+            <span class="text-rose-400 font-bold">VIEW REPO →</span>
+          </div>
+        </a>
+        <a href="https://github.com/SoyElSadness/Reconocimiento_Voz-Python-Tensorflow-Keras" target="_blank" rel="noopener" class="manga-panel-red block bg-[#0d0b10] p-5 text-[#f5f0e6] no-underline">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="paper-tag-red px-2 py-0.5 font-black">PYTHON · ML/AI</span>
+            <span class="text-amber-300 font-bold">★ 1 · UNIT 04</span>
+          </div>
+          <div class="font-black text-xl">Reconocimiento de Voz IA</div>
+          <p class="text-sm text-[#d0c6db] mt-1">Inteligencia artificial para interpretar voz humana con Python, TensorFlow y Keras.</p>
+          <div class="mt-3 pt-2 border-t border-dashed border-[#e8e2d5]/30 flex justify-between text-xs font-mono">
+            <span class="text-rose-400">◆ TensorFlow · Keras</span>
+            <span class="text-purple-300 font-bold">VIEW REPO →</span>
+          </div>
+        </a>
+        <a href="https://github.com/SoyElSadness/Microservicios-C--ASP.NET-Docker" target="_blank" rel="noopener" class="manga-panel block bg-[#0d0b10] p-5 text-[#f5f0e6] no-underline">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="paper-tag px-2 py-0.5 font-black">ASP.NET · DOCKER</span>
+            <span class="text-purple-300 font-bold">UNIT // 05</span>
+          </div>
+          <div class="font-black text-xl">Microservicios ASP.NET</div>
+          <p class="text-sm text-[#d0c6db] mt-1">Microservicio desarrollado en C# y ASP.NET listo para despliegue con Docker.</p>
+          <div class="mt-3 pt-2 border-t border-dashed border-[#e8e2d5]/30 flex justify-between text-xs font-mono">
+            <span class="text-purple-300">◆ Containerized API</span>
+            <span class="text-rose-400 font-bold">VIEW REPO →</span>
+          </div>
+        </a>
+        <a href="https://github.com/SoyElSadness/Carnes_Buelna_Landing" target="_blank" rel="noopener" class="manga-panel-red block bg-[#0d0b10] p-5 text-[#f5f0e6] no-underline">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="paper-tag-red px-2 py-0.5 font-black">HTML · CSS · UI</span>
+            <span class="text-rose-400 font-bold">UNIT // 06</span>
+          </div>
+          <div class="font-black text-xl">Carnes Buelna Landing</div>
+          <p class="text-sm text-[#d0c6db] mt-1">Landing page comercial responsiva con catálogo, drawer de compra y UI cuidada.</p>
+          <div class="mt-3 pt-2 border-t border-dashed border-[#e8e2d5]/30 flex justify-between text-xs font-mono">
+            <span class="text-rose-400">◆ Web Design · Landing</span>
+            <span class="text-purple-300 font-bold">VIEW REPO →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Viñeta 5: STATS & SNAKE -->
+    <section class="space-y-4">
+      <div class="inline-block paper-tag-red px-4 py-1.5 font-mono text-xs sm:text-sm font-black -skew-x-6">
+        04 // METRICS — STATS &amp; CONTRIBUTION SNAKE
+      </div>
+      <div class="manga-panel bg-[#0d0b10] p-5 flex flex-col items-center gap-4">
+        <div class="flex flex-wrap justify-center gap-4">
+          <img class="h-40 sm:h-44" src="https://github-readme-stats.vercel.app/api?username=SoyElSadness&show_icons=true&hide_border=false&bg_color=0b0a0d&title_color=c77dff&icon_color=e63946&text_color=f5f0e6&border_color=e8e2d5&border_radius=4" alt="SadnessCode GitHub Stats" />
+          <img class="h-40 sm:h-44" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SoyElSadness&layout=compact&hide_border=false&bg_color=0b0a0d&title_color=c77dff&text_color=f5f0e6&border_color=e8e2d5&border_radius=4" alt="SadnessCode Top Languages" />
+        </div>
+        <img class="max-w-full" src="https://streak-stats.demolab.com?user=SoyElSadness&hide_border=false&background=0B0A0D&border=E8E2D5&stroke=E8E2D5&ring=9D4EDD&fire=E63946&currStreakNum=F5F0E6&sideNums=F5F0E6&currStreakLabel=C77DFF&sideLabels=D8CCE6&dates=C4B8D1&border_radius=4" alt="SadnessCode Streak Stats" />
+        <img class="w-full max-w-4xl" src="https://raw.githubusercontent.com/SoyElSadness/SoyElSadness/output/github-snake-dark.svg" alt="GitHub Contribution Snake" />
+      </div>
+    </section>
+
+    <!-- Viñeta 6: FOOTER -->
+    <footer class="manga-panel p-7 text-center space-y-2 bg-[#0a090c] text-[#f5f0e6]">
+      <div class="text-lg sm:text-xl font-black">
+        "No hay magia que un buen <span class="text-purple-300">refactor</span> —y unos <span class="text-rose-400">gyozas</span>— no arregle."
+      </div>
+      <div class="font-mono text-xs text-[#d8cce6] tracking-wider">
+        SADNESSCODE (@SoyElSadness) · INSPIRED BY SHIN &amp; NOI · DOROHEDORO
+      </div>
+      <div class="font-mono text-xs text-purple-300 font-bold tracking-widest">
+        ✦ THANKS FOR PASSING THROUGH THE SMOKE ✦
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let isDark = true;
+    function toggleTheme() {
+      isDark = !isDark;
+      const btn = document.getElementById('toggleThemeBtn');
+      if (isDark) {
+        document.body.classList.remove('manga-light');
+        document.body.classList.add('manga-dark');
+        btn.textContent = 'MODO: TINTA OSCURA';
+      } else {
+        document.body.classList.remove('manga-dark');
+        document.body.classList.add('manga-light');
+        btn.textContent = 'MODO: PAPEL MANGA';
+      }
+    }
+
+    // Partículas de magia y humo en TODA la pantalla
+    const canvas = document.getElementById('fullPageSmoke');
+    const ctx = canvas.getContext('2d');
+    let smokeLevel = 2;
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function seedParticles(count) {
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        const isOrb = i % 6 === 0;
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: isOrb ? Math.random() * 16 + 9 : Math.random() * 3 + 1.2,
+          vy: isOrb ? Math.random() * 0.45 + 0.15 : Math.random() * 1.0 + 0.35,
+          vx: (Math.random() - 0.5) * (isOrb ? 0.25 : 0.48),
+          alpha: isOrb ? 0.13 : Math.random() * 0.72 + 0.22,
+          isOrb,
+          color: i % 5 === 0 ? '#e63946' : (i % 3 === 0 ? '#c77dff' : (i % 2 === 0 ? '#9d4edd' : '#e8e2d5'))
+        });
+      }
+    }
+    seedParticles(78);
+
+    function toggleSmoke() {
+      smokeLevel = (smokeLevel + 2) % 3;
+      const btn = document.getElementById('toggleDensityBtn');
+      if (smokeLevel === 2) {
+        btn.textContent = 'HUMO: ALTO';
+        seedParticles(78);
+      } else if (smokeLevel === 1) {
+        btn.textContent = 'HUMO: MEDIO';
+        seedParticles(36);
+      } else {
+        btn.textContent = 'HUMO: OFF';
+        seedParticles(0);
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y -= p.vy;
+        p.x += p.vx;
+        if (p.y < -30) {
+          p.y = canvas.height + 20;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -30) p.x = canvas.width + 20;
+        if (p.x > canvas.width + 30) p.x = -20;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowColor = p.isOrb ? '#9d4edd' : p.color;
+        ctx.shadowBlur = p.isOrb ? 24 : 9;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
