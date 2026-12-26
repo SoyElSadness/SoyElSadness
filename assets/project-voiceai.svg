@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 185" width="460" height="185" role="img" aria-label="Reconocimiento de Voz AI">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0914"/>
+      <stop offset="100%" stop-color="#19102b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c77dff"/>
+      <stop offset="100%" stop-color="#ff4d6d"/>
+    </linearGradient>
+    <radialGradient id="smoke" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0d0914" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="clip"><rect x="2" y="2" width="456" height="181" rx="12"/></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    </style>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="460" height="185" fill="url(#bg)"/>
+    <ellipse cx="90" cy="40" rx="135" ry="85" fill="url(#smoke)" filter="url(#blur)">
+      <animate attributeName="cx" values="70;135;70" dur="8.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <rect x="0" y="0" width="460" height="4" fill="url(#accent)"/>
+    <rect x="20" y="20" width="150" height="22" rx="5" fill="#231233" stroke="#c77dff" stroke-width="1"/>
+    <text x="95" y="35" text-anchor="middle" class="mono" font-size="11" fill="#e9d8fd">PYTHON · ML/AI</text>
+    <text x="438" y="35" text-anchor="end" class="mono" font-size="11" fill="#fbbf24">★ 1 · UNIT 04</text>
+
+    <text x="20" y="76" class="sans" font-size="20" font-weight="800" fill="#f3eff7">Reconocimiento de Voz IA</text>
+    <text x="20" y="106" class="sans" font-size="13.5" fill="#b8acc7">Inteligencia artificial para interpretar voz</text>
+    <text x="20" y="126" class="sans" font-size="13.5" fill="#b8acc7">humana con Python, TensorFlow y Keras.</text>
+
+    <line x1="20" y1="145" x2="440" y2="145" stroke="#2d223c" stroke-width="1"/>
+    <circle cx="28" cy="164" r="4.5" fill="#ff4d6d"/>
+    <text x="40" y="168" class="mono" font-size="12" fill="#d8c8eb">TensorFlow · Keras</text>
+    <text x="438" y="168" text-anchor="end" class="mono" font-size="12" fill="#ff4d6d">VIEW REPO →</text>
+
+    <circle cx="72" cy="175" r="2" fill="#e0aaff">
+      <animate attributeName="cy" values="178;25" dur="5.6s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="5.6s" begin="0.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="408" cy="175" r="1.8" fill="#ff4d6d">
+      <animate attributeName="cy" values="180;30" dur="6.4s" begin="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="6.4s" begin="1.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <rect x="2" y="2" width="456" height="181" rx="12" fill="none" stroke="#47365c" stroke-width="1.6"/>
+</svg>

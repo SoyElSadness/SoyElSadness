@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 185" width="460" height="185" role="img" aria-label="DevAgentTeamConsole">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0914"/>
+      <stop offset="100%" stop-color="#1a0f2a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9d4edd"/>
+      <stop offset="100%" stop-color="#e63946"/>
+    </linearGradient>
+    <radialGradient id="smoke" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0d0914" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="clip"><rect x="2" y="2" width="456" height="181" rx="12"/></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    </style>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="460" height="185" fill="url(#bg)"/>
+    <ellipse cx="400" cy="30" rx="130" ry="85" fill="url(#smoke)" filter="url(#blur)">
+      <animate attributeName="cx" values="420;360;420" dur="8s" repeatCount="indefinite"/>
+    </ellipse>
+    <rect x="0" y="0" width="460" height="4" fill="url(#accent)"/>
+    <rect x="20" y="20" width="120" height="22" rx="5" fill="#231233" stroke="#9d4edd" stroke-width="1"/>
+    <text x="80" y="35" text-anchor="middle" class="mono" font-size="11" fill="#e0aaff">C# · AGENTS</text>
+    <text x="438" y="35" text-anchor="end" class="mono" font-size="11" fill="#ff4d6d">UNIT // 01</text>
+
+    <text x="20" y="76" class="sans" font-size="21" font-weight="800" fill="#f3eff7">DevAgentTeamConsole</text>
+    <text x="20" y="106" class="sans" font-size="13.5" fill="#b8acc7">Consola que orquesta un equipo completo de</text>
+    <text x="20" y="126" class="sans" font-size="13.5" fill="#b8acc7">desarrollo usando Agent Framework.</text>
+
+    <line x1="20" y1="145" x2="440" y2="145" stroke="#2d223c" stroke-width="1"/>
+    <circle cx="28" cy="164" r="4.5" fill="#9d4edd"/>
+    <text x="40" y="168" class="mono" font-size="12" fill="#d8c8eb">AI Agent Framework</text>
+    <text x="438" y="168" text-anchor="end" class="mono" font-size="12" fill="#c77dff">VIEW REPO →</text>
+
+    <circle cx="418" cy="175" r="2" fill="#c77dff">
+      <animate attributeName="cy" values="178;25" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="5.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="385" cy="175" r="1.6" fill="#ff4d6d">
+      <animate attributeName="cy" values="180;40" dur="6.2s" begin="1.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0" dur="6.2s" begin="1.1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <rect x="2" y="2" width="456" height="181" rx="12" fill="none" stroke="#47365c" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="360" role="img" aria-label="SadnessCode — Dorohedoro Shin &amp; Noi Magic Smoke Banner">
+  <defs>
+    <!-- Fondo abismo industrial -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07050a"/>
+      <stop offset="45%" stop-color="#120b1c"/>
+      <stop offset="78%" stop-color="#1a0d2a"/>
+      <stop offset="100%" stop-color="#09070d"/>
+    </linearGradient>
+
+    <!-- Humo mágico púrpura/negro -->
+    <radialGradient id="smokePurple1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.52"/>
+      <stop offset="42%" stop-color="#5a189a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#09070d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="smokePurple2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c77dff" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#3c096c" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#09070d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="smokeDark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#050308" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#150826" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#150826" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crimsonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e63946" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#7a1126" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#09070d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gradiente texto principal -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#f0e6fa"/>
+      <stop offset="76%" stop-color="#c77dff"/>
+      <stop offset="100%" stop-color="#ff4d6d"/>
+    </linearGradient>
+
+    <!-- Gradiente metálico marco -->
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a189a"/>
+      <stop offset="35%" stop-color="#2e233d"/>
+      <stop offset="70%" stop-color="#9d4edd"/>
+      <stop offset="100%" stop-color="#e63946"/>
+    </linearGradient>
+
+    <!-- Línea industrial de corte -->
+    <linearGradient id="slashGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#c77dff" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#e63946" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#e63946" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Filtros -->
+    <filter id="blurHeavy" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Patrón rejilla industrial -->
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#3c2a54" stroke-width="0.6" stroke-opacity="0.28"/>
+      <circle cx="0" cy="0" r="0.9" fill="#9d4edd" fill-opacity="0.3"/>
+    </pattern>
+
+    <!-- Trama manga halftone -->
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#c77dff" fill-opacity="0.10"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="6" y="6" width="1188" height="348" rx="18"/>
+    </clipPath>
+
+    <style>
+      .smoke-a {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: driftA 11s ease-in-out infinite alternate;
+      }
+      .smoke-b {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: driftB 14s ease-in-out infinite alternate;
+      }
+      .smoke-c {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: driftC 9s ease-in-out infinite alternate;
+      }
+      .pulse-emblem {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseEmblem 4.5s ease-in-out infinite;
+      }
+      .scanline {
+        animation: scanMove 6s linear infinite;
+      }
+      .flicker {
+        animation: flickerText 7s infinite;
+      }
+      @keyframes driftA {
+        0% { transform: translate(-26px, 12px) scale(0.96); opacity: 0.75; }
+        100% { transform: translate(32px, -18px) scale(1.12); opacity: 1; }
+      }
+      @keyframes driftB {
+        0% { transform: translate(24px, -10px) scale(1.05); opacity: 0.65; }
+        100% { transform: translate(-30px, 18px) scale(0.92); opacity: 0.95; }
+      }
+      @keyframes driftC {
+        0% { transform: translate(0px, 14px) scale(0.94); opacity: 0.55; }
+        100% { transform: translate(18px, -20px) scale(1.14); opacity: 0.9; }
+      }
+      @keyframes pulseEmblem {
+        0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(157,78,221,0.5)); }
+        50% { transform: scale(1.045); filter: drop-shadow(0 0 18px rgba(230,57,70,0.65)); }
+      }
+      @keyframes scanMove {
+        0% { transform: translateY(-40px); opacity: 0; }
+        15% { opacity: 0.25; }
+        85% { opacity: 0.25; }
+        100% { transform: translateY(380px); opacity: 0; }
+      }
+      @keyframes flickerText {
+        0%, 92%, 95%, 100% { opacity: 1; }
+        93% { opacity: 0.72; }
+        94% { opacity: 0.96; }
+        96% { opacity: 0.85; }
+      }
+      .title {
+        font-family: 'Segoe UI', 'Arial Black', Impact, sans-serif;
+        font-weight: 900;
+        letter-spacing: 5px;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Fondo base -->
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <rect width="1200" height="360" fill="url(#dots)"/>
+
+    <!-- Franjas diagonales industriales -->
+    <g opacity="0.14">
+      <polygon points="940,0 1010,0 890,360 820,360" fill="#2d1e42"/>
+      <polygon points="1030,0 1062,0 942,360 910,360" fill="#e63946"/>
+      <polygon points="85,0 110,0 15,360 -10,360" fill="#5a189a"/>
+    </g>
+
+    <!-- Nubes densas de humo mágico (fondo) -->
+    <ellipse class="smoke-a" cx="220" cy="280" rx="280" ry="150" fill="url(#smokePurple1)" filter="url(#blurHeavy)"/>
+    <ellipse class="smoke-b" cx="980" cy="110" rx="300" ry="165" fill="url(#smokePurple1)" filter="url(#blurHeavy)"/>
+    <ellipse class="smoke-c" cx="620" cy="310" rx="360" ry="130" fill="url(#smokePurple2)" filter="url(#blurHeavy)"/>
+    <ellipse class="smoke-b" cx="890" cy="260" rx="220" ry="135" fill="url(#crimsonGlow)" filter="url(#blurHeavy)"/>
+    <ellipse class="smoke-a" cx="140" cy="110" rx="210" ry="115" fill="url(#smokeDark)" filter="url(#blurSoft)"/>
+    <ellipse class="smoke-c" cx="1080" cy="270" rx="210" ry="130" fill="url(#smokeDark)" filter="url(#blurSoft)"/>
+
+    <!-- Volutas de humo negro/púrpura en movimiento -->
+    <g fill="none" stroke-linecap="round" opacity="0.5">
+      <path d="M -30 290 C 120 220, 260 330, 440 245 C 610 165, 760 290, 960 215 C 1090 165, 1160 220, 1230 190" stroke="#9d4edd" stroke-width="18" filter="url(#blurSoft)">
+        <animate attributeName="d" dur="9s" repeatCount="indefinite"
+          values="M -30 290 C 120 220, 260 330, 440 245 C 610 165, 760 290, 960 215 C 1090 165, 1160 220, 1230 190;
+                  M -30 250 C 130 315, 290 210, 460 265 C 630 315, 790 175, 980 235 C 1100 270, 1160 170, 1230 220;
+                  M -30 290 C 120 220, 260 330, 440 245 C 610 165, 760 290, 960 215 C 1090 165, 1160 220, 1230 190"/>
+      </path>
+      <path d="M -20 120 C 180 40, 330 185, 530 95 C 740 15, 880 155, 1080 80 C 1160 50, 1200 75, 1230 65" stroke="#3c096c" stroke-width="24" filter="url(#blurSoft)">
+        <animate attributeName="d" dur="12s" repeatCount="indefinite"
+          values="M -20 120 C 180 40, 330 185, 530 95 C 740 15, 880 155, 1080 80 C 1160 50, 1200 75, 1230 65;
+                  M -20 90 C 170 155, 340 45, 540 125 C 740 200, 900 55, 1090 115 C 1165 135, 1200 95, 1230 100;
+                  M -20 120 C 180 40, 330 185, 530 95 C 740 15, 880 155, 1080 80 C 1160 50, 1200 75, 1230 65"/>
+      </path>
+    </g>
+
+    <!-- Línea de escaneo sutil -->
+    <rect class="scanline" x="0" y="0" width="1200" height="3" fill="#c77dff" opacity="0.25"/>
+
+    <!-- Grietas industriales y corte -->
+    <path d="M 65 258 L 540 258 L 560 248 L 810 248" fill="none" stroke="url(#slashGrad)" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="M 65 92 L 260 92 L 278 102 L 420 102" fill="none" stroke="#9d4edd" stroke-opacity="0.55" stroke-width="1.6"/>
+    <path d="M 88 265 L 140 265" stroke="#e63946" stroke-width="3"/>
+    <path d="M 152 265 L 180 265" stroke="#c77dff" stroke-width="3"/>
+
+    <!-- Emblema derecho: Máscara estilizada Shin (Corazón) + Grieta/Martillo de Noi -->
+    <g transform="translate(970, 180)" class="pulse-emblem">
+      <!-- Halo mágico -->
+      <circle cx="0" cy="0" r="108" fill="none" stroke="#9d4edd" stroke-width="1.5" stroke-dasharray="14 8" opacity="0.55">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="92" fill="none" stroke="#e63946" stroke-width="1.2" stroke-dasharray="6 10" opacity="0.5">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="20s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Martillo cruzado detrás (guiño Noi) -->
+      <g transform="rotate(-38)">
+        <rect x="-6" y="-82" width="12" height="164" rx="4" fill="#231b2e" stroke="#6c528f" stroke-width="1.5"/>
+        <rect x="-34" y="-88" width="68" height="28" rx="6" fill="#2d213d" stroke="#c77dff" stroke-width="2"/>
+        <line x1="-24" y1="-74" x2="24" y2="-74" stroke="#e63946" stroke-width="2" stroke-opacity="0.8"/>
+      </g>
+
+      <!-- Corazón de la máscara de Shin (alto contraste) -->
+      <path d="M 0 64 C -6 58, -68 18, -68 -24 C -68 -52, -45 -68, -22 -68 C -8 -68, 0 -58, 0 -50 C 0 -58, 8 -68, 22 -68 C 45 -68, 68 -52, 68 -24 C 68 18, 6 58, 0 64 Z"
+            fill="#140c1f" stroke="#e63946" stroke-width="4" filter="url(#glow)"/>
+      <!-- Venas / costuras tipo máscara de cuero -->
+      <path d="M -52 -16 L -12 -16 M 12 -16 L 52 -16" stroke="#c77dff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M -38 8 L -18 -2 M 38 8 L 18 -2" stroke="#f3eff7" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      <!-- Ojos de máscara (x / slit industrial) -->
+      <ellipse cx="-26" cy="-16" rx="11" ry="6" fill="#07050a" stroke="#ff4d6d" stroke-width="1.5"/>
+      <ellipse cx="26" cy="-16" rx="11" ry="6" fill="#07050a" stroke="#ff4d6d" stroke-width="1.5"/>
+      <circle cx="-26" cy="-16" r="2.6" fill="#c77dff">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="26" cy="-16" r="2.6" fill="#c77dff">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Costura central -->
+      <path d="M 0 -46 L 0 56" stroke="#e63946" stroke-width="2.2" stroke-dasharray="5 4"/>
+      <path d="M -8 -28 L 8 -28 M -8 -4 L 8 -4 M -8 18 L 8 18 M -6 38 L 6 38" stroke="#f3eff7" stroke-width="1.8" opacity="0.8"/>
+    </g>
+
+    <!-- Texto principal izquierda -->
+    <g transform="translate(65, 0)">
+      <!-- Etiqueta superior -->
+      <rect x="0" y="42" width="320" height="28" rx="6" fill="#1d132b" stroke="#9d4edd" stroke-width="1.2"/>
+      <circle cx="16" cy="56" r="4.5" fill="#e63946">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="61" class="mono" font-size="13" fill="#e0c3fc" letter-spacing="1.6">SORCERER_FILE // SHIN &amp; NOI</text>
+
+      <!-- Nombre principal -->
+      <text x="0" y="178" class="title flicker" font-size="78" fill="url(#titleGrad)" filter="url(#glow)">SADNESSCODE</text>
+
+      <!-- Handle -->
+      <text x="4" y="218" class="mono" font-size="22" fill="#c77dff" font-weight="700" letter-spacing="2">@SoyElSadness <tspan fill="#5f4a7a">│</tspan> <tspan fill="#ff4d6d" font-size="18">MX</tspan></text>
+
+      <!-- Subtítulo bilingüe -->
+      <text x="4" y="294" class="mono" font-size="18" fill="#f3eff7" letter-spacing="0.8">
+        Hechicero de Código · <tspan fill="#c77dff">Full Stack &amp; AI Agents</tspan>
+      </text>
+      <text x="4" y="320" class="mono" font-size="14" fill="#a898bd" letter-spacing="0.6">
+        C# / .NET · Python · JavaScript · Docker · Exploring new magic every day
+      </text>
+    </g>
+
+    <!-- Partículas de magia (humo y chispas flotantes) -->
+    <g filter="url(#glow)">
+      <circle cx="120" cy="340" r="3.2" fill="#c77dff">
+        <animate attributeName="cy" values="350;120;-10" dur="7.5s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="120;155;110" dur="7.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.95;0" dur="7.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="240" cy="355" r="2.2" fill="#ff4d6d">
+        <animate attributeName="cy" values="360;180;-20" dur="6.2s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="240;210;260" dur="6.2s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0" dur="6.2s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="380" cy="350" r="4" fill="#9d4edd">
+        <animate attributeName="cy" values="365;90;-15" dur="9s" begin="0.4s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="380;425;365" dur="9s" begin="0.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="9s" begin="0.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="510" cy="355" r="2.8" fill="#e0aaff">
+        <animate attributeName="cy" values="355;140;-15" dur="6.8s" begin="2.1s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="510;470;530" dur="6.8s" begin="2.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0" dur="6.8s" begin="2.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="645" cy="350" r="3.4" fill="#c77dff">
+        <animate attributeName="cy" values="360;100;-20" dur="8.3s" begin="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="645;690;630" dur="8.3s" begin="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="8.3s" begin="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="760" cy="355" r="2.4" fill="#e63946">
+        <animate attributeName="cy" values="365;160;-10" dur="5.8s" begin="0.7s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="760;730;785" dur="5.8s" begin="0.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.95;0" dur="5.8s" begin="0.7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="885" cy="350" r="4.2" fill="#9d4edd">
+        <animate attributeName="cy" values="360;70;-20" dur="8.9s" begin="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="885;935;870" dur="8.9s" begin="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.8;0" dur="8.9s" begin="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="970" cy="355" r="2.6" fill="#ff4d6d">
+        <animate attributeName="cy" values="355;130;-15" dur="6.4s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="970;1010;945" dur="6.4s" begin="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0" dur="6.4s" begin="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1065" cy="355" r="3.6" fill="#c77dff">
+        <animate attributeName="cy" values="365;95;-10" dur="7.9s" begin="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="1065;1030;1095" dur="7.9s" begin="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.9;0" dur="7.9s" begin="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1140" cy="350" r="2.3" fill="#e0aaff">
+        <animate attributeName="cy" values="355;140;-15" dur="6.5s" begin="0.3s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="1140;1105;1160" dur="6.5s" begin="0.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="6.5s" begin="0.3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Orbes de humo oscuro/púrpura pequeños -->
+      <circle cx="310" cy="340" r="14" fill="#5a189a" opacity="0.25" filter="url(#blurSoft)">
+        <animate attributeName="cy" values="350;100;-30" dur="10.5s" begin="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="10;24;12" dur="10.5s" begin="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.42;0" dur="10.5s" begin="0.9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="820" cy="340" r="18" fill="#3c096c" opacity="0.3" filter="url(#blurSoft)">
+        <animate attributeName="cy" values="355;80;-30" dur="12s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="12;30;16" dur="12s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.48;0" dur="12s" begin="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1010" cy="330" r="15" fill="#7b2cbf" opacity="0.28" filter="url(#blurSoft)">
+        <animate attributeName="cy" values="350;60;-30" dur="9.8s" begin="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="10;28;14" dur="9.8s" begin="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.45;0" dur="9.8s" begin="1.8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Esquinas industriales -->
+    <path d="M 22 46 L 22 22 L 46 22" fill="none" stroke="#c77dff" stroke-width="2.5"/>
+    <path d="M 1178 46 L 1178 22 L 1154 22" fill="none" stroke="#e63946" stroke-width="2.5"/>
+    <path d="M 22 314 L 22 338 L 46 338" fill="none" stroke="#e63946" stroke-width="2.5"/>
+    <path d="M 1178 314 L 1178 338 L 1154 338" fill="none" stroke="#c77dff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Borde exterior metálico -->
+  <rect x="6" y="6" width="1188" height="348" rx="18" fill="none" stroke="url(#frameGrad)" stroke-width="2.5"/>
+</svg>
